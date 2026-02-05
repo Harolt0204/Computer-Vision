@@ -45,11 +45,8 @@ for clase in clases:
 
 print("✓ Dataset cargado correctamente")
 
-# NUEVA FUNCIÓN: Visualizar mapas de activación
 def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de Activación"):
-    """
-    Muestra la imagen original y los mapas de activación de los filtros Sobel.
-    """
+
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
     
     # Imagen original
@@ -71,7 +68,6 @@ def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de A
     plt.tight_layout()
     plt.show()
 
-# NUEVA FUNCIÓN: Visualizar múltiples imágenes de una clase
 def visualizar_clase_completa(clase, num_imagenes=3):
  
     print(f"\n Mostrando mapas de activación para clase: {clase.upper()}")
