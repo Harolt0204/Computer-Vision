@@ -15,7 +15,6 @@ def energia(img):
 
 # 2. Definir filtros 
 
-
 sobel_h = np.array([
     [-1, -2, -1],
     [ 0,  0,  0],
@@ -30,7 +29,7 @@ sobel_v = np.array([
 
 # 3. Cargar dataset
 
-DATA_DIR = r"C:\Users\Harolt\Desktop\Sem-02-2025\Sem-01-2026\Computational Vision\Computer_Vision\Labs\dataset"
+DATA_DIR = r"C:\Users\Harolt\Desktop\Sem-02-2025\Sem-01-2026\Computational Vision\Computer_Vision\Labs\Lab01\dataset"
 
 clases = ["buildings", "trees"]
 
@@ -45,6 +44,44 @@ for clase in clases:
             imagenes[clase].append((img_name, img_gray))
 
 print("✓ Dataset cargado correctamente")
+
+# NUEVA FUNCIÓN: Visualizar mapas de activación
+def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de Activación"):
+    """
+    Muestra la imagen original y los mapas de activación de los filtros Sobel.
+    """
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    
+    # Imagen original
+    axes[0].imshow(img_original, cmap='gray')
+    axes[0].set_title('Imagen Original')
+    axes[0].axis('off')
+    
+    # Mapa de activación Sobel Horizontal
+    axes[1].imshow(resp_h, cmap='gray')
+    axes[1].set_title(f'Sobel Horizontal\nEnergía: {energia(resp_h):.2f}')
+    axes[1].axis('off')
+    
+    # Mapa de activación Sobel Vertical
+    axes[2].imshow(resp_v, cmap='gray')
+    axes[2].set_title(f'Sobel Vertical\nEnergía: {energia(resp_v):.2f}')
+    axes[2].axis('off')
+    
+    plt.suptitle(titulo, fontsize=14, fontweight='bold')
+    plt.tight_layout()
+    plt.show()
+
+# NUEVA FUNCIÓN: Visualizar múltiples imágenes de una clase
+def visualizar_clase_completa(clase, num_imagenes=3):
+ 
+    print(f"\n Mostrando mapas de activación para clase: {clase.upper()}")
+    
+    for i, (img_name, img) in enumerate(imagenes[clase][:num_imagenes]):
+        resp_h = convolve2d(img, sobel_h, mode="same")
+        resp_v = convolve2d(img, sobel_v, mode="same")
+        
+        visualizar_mapas_activacion(img, resp_h, resp_v, 
+                                    titulo=f"{clase.upper()} - {img_name}")
 
 # 4. Aplicar filtros y obtener energías
 
@@ -66,8 +103,16 @@ for clase in clases:
 
         print(f"{img_name}: SobelH={e_h:.2f}, SobelV={e_v:.2f}")
 
-# 5. Calcular promedios por clase
+# VISUALIZACIÓN DE MAPAS DE ACTIVACIÓN
+print("\n" + "="*60)
+print(" VISUALIZACIÓN DE MAPAS DE ACTIVACIÓN ")
+print("="*60)
 
+# Mostrar mapas para algunas imágenes de cada clase
+for clase in clases:
+    visualizar_clase_completa(clase, num_imagenes=2)  # Cambia el número según necesites
+
+# 5. Calcular promedios por clase
 
 perfil = {}
 
@@ -99,7 +144,6 @@ def clasificar(e_h, e_v):
 
 # 7. Clasificar todas las imágenes y calcular accuracy
 
-
 print("\n CLASIFICANDO IMÁGENES ")
 
 aciertos = 0
@@ -128,14 +172,12 @@ for clase in clases:
 
 # 8. Mostrar Accuracy
 
-
 accuracy = aciertos / total * 100
 
 print(f" Accuracy total del clasificador: {accuracy:.2f}%")
 
 
-# 9. Visualización
-
+# 9. Visualización del espacio de características
 
 plt.figure(figsize=(7,6))
 
