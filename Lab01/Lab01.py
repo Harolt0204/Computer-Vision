@@ -45,11 +45,80 @@ for clase in clases:
 
 print("✓ Dataset cargado correctamente")
 
-# NUEVA FUNCIÓN: Visualizar mapas de activación
+
+def visualizar_dataset():
+
+    for clase in clases:
+        num_imgs = len(imagenes[clase])
+        
+        # Calcular grid dinámico
+        cols = min(5, num_imgs)  # Máximo 5 columnas
+        rows = int(np.ceil(num_imgs / cols))
+        
+        fig, axes = plt.subplots(rows, cols, figsize=(cols*3, rows*3))
+        fig.suptitle(f'DATASET - Clase: {clase.upper()} ({num_imgs} imágenes)', 
+                     fontsize=16, fontweight='bold')
+        
+        # Asegurar que axes sea siempre un array 2D
+        if rows == 1 and cols == 1:
+            axes = np.array([[axes]])
+        elif rows == 1:
+            axes = axes.reshape(1, -1)
+        elif cols == 1:
+            axes = axes.reshape(-1, 1)
+        
+        for idx, (img_name, img) in enumerate(imagenes[clase]):
+            row = idx // cols
+            col = idx % cols
+            
+            axes[row, col].imshow(img, cmap='gray')
+            axes[row, col].set_title(img_name, fontsize=9)
+            axes[row, col].axis('off')
+        
+        # Ocultar subplots vacíos
+        for idx in range(num_imgs, rows * cols):
+            row = idx // cols
+            col = idx % cols
+            axes[row, col].axis('off')
+        
+        plt.tight_layout()
+        plt.show()
+
+def visualizar_dataset_comparativo(num_por_clase=5):
+
+    num_por_clase = min(num_por_clase, 
+                        min(len(imagenes[c]) for c in clases))
+    
+    fig, axes = plt.subplots(num_por_clase, 2, figsize=(8, num_por_clase*3))
+    fig.suptitle('COMPARACIÓN DEL DATASET', fontsize=16, fontweight='bold')
+    
+    if num_por_clase == 1:
+        axes = axes.reshape(1, -1)
+    
+    for i in range(num_por_clase):
+        for j, clase in enumerate(clases):
+            img_name, img = imagenes[clase][i]
+            
+            axes[i, j].imshow(img, cmap='gray')
+            axes[i, j].set_title(f'{clase.upper()}\n{img_name}', fontsize=10)
+            axes[i, j].axis('off')
+    
+    plt.tight_layout()
+    plt.show()
+
+# VISUALIZACIÓN DEL DATASET
+print("\n" + "="*60)
+print(" VISUALIZACIÓN DEL DATASET ")
+print("="*60)
+
+
+visualizar_dataset()
+
+visualizar_dataset_comparativo(num_por_clase=5)
+
+# FUNCIÓN: Visualizar mapas de activación
 def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de Activación"):
-    """
-    Muestra la imagen original y los mapas de activación de los filtros Sobel.
-    """
+
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
     
     # Imagen original
@@ -71,10 +140,10 @@ def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de A
     plt.tight_layout()
     plt.show()
 
-# NUEVA FUNCIÓN: Visualizar múltiples imágenes de una clase
+# FUNCIÓN: Visualizar múltiples imágenes de una clase
 def visualizar_clase_completa(clase, num_imagenes=3):
- 
-    print(f"\n Mostrando mapas de activación para clase: {clase.upper()}")
+
+    print(f"\n📊 Mostrando mapas de activación para clase: {clase.upper()}")
     
     for i, (img_name, img) in enumerate(imagenes[clase][:num_imagenes]):
         resp_h = convolve2d(img, sobel_h, mode="same")
@@ -110,7 +179,7 @@ print("="*60)
 
 # Mostrar mapas para algunas imágenes de cada clase
 for clase in clases:
-    visualizar_clase_completa(clase, num_imagenes=2)  # Cambia el número según necesites
+    visualizar_clase_completa(clase, num_imagenes=2)
 
 # 5. Calcular promedios por clase
 
