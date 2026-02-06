@@ -45,6 +45,7 @@ for clase in clases:
 
 print("✓ Dataset cargado correctamente")
 
+<<<<<<< HEAD
 
 def visualizar_dataset():
 
@@ -117,6 +118,8 @@ visualizar_dataset()
 visualizar_dataset_comparativo(num_por_clase=5)
 
 # FUNCIÓN: Visualizar mapas de activación
+=======
+>>>>>>> 55b0f4ecfb50962fdf2d780776db168d80eb053e
 def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de Activación"):
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
@@ -140,7 +143,10 @@ def visualizar_mapas_activacion(img_original, resp_h, resp_v, titulo="Mapas de A
     plt.tight_layout()
     plt.show()
 
+<<<<<<< HEAD
 # FUNCIÓN: Visualizar múltiples imágenes de una clase
+=======
+>>>>>>> 55b0f4ecfb50962fdf2d780776db168d80eb053e
 def visualizar_clase_completa(clase, num_imagenes=3):
 
     print(f"\n📊 Mostrando mapas de activación para clase: {clase.upper()}")
